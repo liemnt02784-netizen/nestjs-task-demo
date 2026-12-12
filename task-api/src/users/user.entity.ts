@@ -14,7 +14,7 @@ export class User {
   @Column()
   name: string; // tên hiển thị
 
-  @Column()
+  @Column({ type: 'varchar' })
   role: Role;
 
   // KHÔNG lưu mật khẩu gốc. Chỉ lưu "dấu vân tay" đã băm (scrypt) dạng "muối:kết quả băm".
