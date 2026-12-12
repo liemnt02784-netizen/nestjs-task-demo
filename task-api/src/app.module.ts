@@ -27,6 +27,8 @@ import { GraphQLModule } from '@nestjs/graphql';
       driver: ApolloDriver,
       autoSchemaFile: true,
       graphiql: true,
+      // Không trả stacktrace (đường dẫn file, dòng code) trong lỗi GraphQL: tránh lộ chi tiết bên trong server
+      includeStacktraceInErrorResponses: false,
     }),
     
     UsersModule,
