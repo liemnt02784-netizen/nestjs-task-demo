@@ -9,7 +9,8 @@ import { Task } from './tasks/entities/task.entity.js';
 import { Activity } from './activity/activity.entity.js';
 import { User } from './users/user.entity.js';
 import { UsersModule } from './users/users.module.js';
-
+import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';
+import { GraphQLModule } from '@nestjs/graphql';
 @Module({
   imports: [
     // Kết nối database SQLite: toàn bộ dữ liệu nằm trong một file tasks.sqlite ở thư mục dự án.
@@ -21,6 +22,13 @@ import { UsersModule } from './users/users.module.js';
       entities: [Task, Activity, User], // các bảng
       synchronize: true, // tự tạo/sửa bảng theo class Entity (chỉ dùng khi học/demo, dự án thật dùng migration)
     }),
+    // Cấu hình GraphQL
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: true,
+      graphiql: true,
+    }),
+    
     UsersModule,
     TasksModule,
     AuthModule,
@@ -29,4 +37,4 @@ import { UsersModule } from './users/users.module.js';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }

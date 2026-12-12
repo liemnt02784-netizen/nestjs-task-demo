@@ -28,10 +28,10 @@ export class Task {
   @Column({ default: false })
   done: boolean; // giữ lại cho bộ lọc ?done= (bước Zod); luôn khớp với status === 'done'
 
-  @Column({ default: 'todo' })
+  @Column({ type: 'varchar', default: 'todo' })
   status: TaskStatus; // cột trên bảng Kanban
 
-  @Column({ default: 'medium' })
+  @Column({ type: 'varchar', default: 'medium' })
   priority: Priority;
 
   @Column({ nullable: true })
