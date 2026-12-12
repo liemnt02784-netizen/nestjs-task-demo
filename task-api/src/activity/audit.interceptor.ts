@@ -14,6 +14,7 @@ export class AuditInterceptor implements NestInterceptor {
   constructor(private readonly activity: ActivityService) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
+    if (context.getType() !== 'http') return next.handle();
     const req = context.switchToHttp().getRequest<Request & { user?: User; file?: Express.Multer.File }>();
 
     // GET chỉ đọc dữ liệu, không cần ghi nhật ký
