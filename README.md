@@ -64,3 +64,7 @@ Gửi thử từng request trong `task-api/requests.http` bằng extension **RES
 | POST | `/tasks/:id/attachment` (ảnh/PDF ≤ 2 MB) | admin, editor |
 | DELETE | `/tasks/:id` | admin |
 | GET | `/activity` | mọi người |
+
+## GraphQL (phần mở rộng của Kiệt)
+
+Mở http://localhost:3000/graphql rồi gõ `{ tasks { id title status } }`. Chỉ đọc: `tasks(done, q)` và `task(id)`, gọi lại cùng `TasksService` với REST.
